@@ -1,0 +1,37 @@
+services:
+  # The XtraWeb Management Dashboard & Orchestrator
+  xtraweb:
+    build: .
+    container_name: xtraweb-app
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - STORAGE_DIR=/app/storage
+      - USE_DOCKER_RUNNER=true
+      - XTRABACKUP_DOCKER_IMAGE=percona/percona-xtrabackup:8.0
+    volumes:
+      - ./storage:/app/storage
+      - /var/run/docker.sock:/var/run/docker.sock
+      - mysql_data:/var/lib/mysql
+    depends_on:
+      - mysql
+
+  # Sample MySQL 8.0 instance for testing
+  mysql:
+    image: mysql:8.0
+    container_name: xtraweb-mysql
+    restart: unless-stopped
+    command:
+      - --disable-log-bin
+      - --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:

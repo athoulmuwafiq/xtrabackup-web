@@ -1,0 +1,24 @@
+# Binaries
+bin/
+xtraweb
+*.exe
+*.test
+*.out
+
+# Frontend dependencies
+web/node_modules/
+web/.vite/
+
+# Local storage & secrets
+storage/backups/*.tar.gz
+storage/temp/*
+!storage/temp/.gitkeep
+!storage/backups/.gitkeep
+storage/connections.json
+storage/s3_config.json
+
+# OS / Editor
+.DS_Store
+.idea/
+.vscode/
+*.log
